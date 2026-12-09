@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "ciberjohn"
+            }
+        ],
+        "BugReportUrl": "https://github.com/ciberjohn/jabra-battery-plasmoid/issues",
+        "Category": "System Information",
+        "Description": "Battery level of a Jabra headset (via jabridge), for headsets behind a Link 370/380 USB dongle that expose no battery to upower or bluez",
+        "EnabledByDefault": true,
+        "Icon": "audio-headset",
+        "Id": "com.ciberjohn.jabrabattery",
+        "License": "MIT",
+        "Name": "Jabra Headset Battery",
+        "Version": "1.1.0",
+        "Website": "https://github.com/ciberjohn/jabra-battery-plasmoid"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
