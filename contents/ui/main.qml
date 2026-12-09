@@ -24,6 +24,7 @@ import org.kde.plasma.plasmoid
 PlasmoidItem {
     id: root
 
+
     property int percent: -1          // -1 = no headset / unknown
     property string modelName: "Jabra headset"
     property string statusLine: "waiting for jabridge\u2026"
@@ -102,6 +103,13 @@ PlasmoidItem {
     }
 
     fullRepresentation: ColumnLayout {
+        // Plasma 6 desktop containments can hand applets a wallpaper-derived
+        // color scheme whose text is nearly invisible on the widget's own dark
+        // card - pin readable text colors here (the card always has a dark frame).
+        Kirigami.Theme.inherit: false
+        Kirigami.Theme.textColor: "#f0f0f0"
+        Kirigami.Theme.disabledTextColor: "#a0a0a0"
+
         spacing: 8
         Layout.minimumWidth: 220
 

@@ -26,7 +26,7 @@ the level like a first-class battery widget.
 ## Features
 
 - 🎧 **Panel (compact):** headset icon + live percentage, tooltip with model and status
-- 🖥 **Desktop (full):** model name, big percentage, jabridge status line, update time, Refresh button
+- 🖥 **Desktop (full):** model name, big percentage, jabridge status line, update time, Refresh button *(see [Known issues](#known-issues))*
 - 🔋 **Color-coded:** orange below 40%, red below 20%
 - 📴 **Graceful:** shows an en dash and the jabridge status when the headset is off or away
 - ⚡ **Cheap:** one CLI poll per minute through Plasma's `plasma5support` executable engine — no daemon of its own
@@ -96,6 +96,16 @@ systemctl --user restart plasma-plasmashell.service
 **Panel shows an icon but no number** — your distribution's Plasma build may size panel
 applets differently; make sure you are on Plasma 6.x and that the widget is the latest
 version.
+
+## Known issues
+
+- **Desktop card text readability:** Plasma 6 desktop containments can hand applets a
+  *wallpaper-adaptive color scheme* (e.g. the "Material You"-style schemes some wallpaper
+  rotators set). If that scheme's text color is close to the widget card's dark background,
+  the desktop card's text can be hard to read. The widget pins high-contrast text colors on
+  the card to counter this, but some schemes may still get through — the **panel
+  representation is unaffected** and is the recommended placement. If you see this, add it
+  to your panel instead of the desktop.
 
 ## Credits
 
