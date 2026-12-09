@@ -76,10 +76,13 @@ PlasmoidItem {
     }
 
     compactRepresentation: PlasmaCore.ToolTipArea {
-        // A compactRepresentation must size itself with implicit sizes;
-        // anchors.fill would clip the label in a panel slot.
-        implicitWidth: compactRow.implicitWidth + Kirigami.Units.smallSpacing * 2
-        implicitHeight: compactRow.implicitHeight
+        // The panel layout sizes applets from the compact item's Layout
+        // attached properties - implicitWidth alone is ignored and the applet
+        // collapses to an icon-only slot (pattern: plasma-audio-visualizer).
+        Layout.preferredWidth: compactRow.implicitWidth + Kirigami.Units.smallSpacing * 2
+        Layout.minimumWidth: compactRow.implicitWidth + Kirigami.Units.smallSpacing * 2
+        Layout.preferredHeight: compactRow.implicitHeight
+        Layout.fillHeight: true
 
         mainText: root.modelName
         subText: root.percent >= 0 ? root.percent + "%" : root.statusLine

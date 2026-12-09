@@ -14,7 +14,7 @@
         "Id": "com.ciberjohn.jabrabattery",
         "License": "MIT",
         "Name": "Jabra Headset Battery",
-        "Version": "1.1.1",
+        "Version": "1.2.0",
         "Website": "https://github.com/ciberjohn/jabra-battery-plasmoid"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
