@@ -1,7 +1,7 @@
 # Jabra Headset Battery — a Plasma 6 widget
 
 <p align="center">
-  <img src="screenshot.png" alt="Jabra Headset Battery widget in a Plasma panel" width="480">
+  <img src="widget-panel.png" alt="Jabra Headset Battery widget in a Plasma panel" width="480">
 </p>
 
 <p align="center">
