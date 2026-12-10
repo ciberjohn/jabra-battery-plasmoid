@@ -1,13 +1,13 @@
-# Jabra Headset Battery — a Plasma 6 widget
+# Jabra Headset Battery — Plasma 6 & Linux Mint (Cinnamon) widgets
 
 <p align="center">
   <img src="jabra-widget.png" alt="Jabra Headset Battery widget in a Plasma panel">
 </p>
 
 <p align="center">
-  <b>Always-visible battery percentage for your Jabra headset — right in your KDE panel.</b>
+  <b>Always-visible battery percentage for your Jabra headset — right in your KDE panel or your Linux Mint panel.</b>
   <br/>
-  <em>Built for Plasma 6 · works with any <a href="https://github.com/Watchdog0x/jabridge">jabridge</a>-supported headset behind a Link&nbsp;370/380 USB dongle</em>
+  <em>Built for Plasma 6 · ported to Linux Mint (Cinnamon) · works with any <a href="https://github.com/Watchdog0x/jabridge">jabridge</a>-supported headset behind a Link&nbsp;370/380 USB dongle</em>
 </p>
 
 ---
@@ -16,23 +16,23 @@
 
 Jabra headsets paired through their USB dongle (Link 370 / Link 380) look like a plain
 USB audio device to Linux: **no battery is exposed to `upower` or `bluetoothd`**, so
-Plasma's built-in Battery & Brightness widget simply never shows one. The only tool that
+the desktop's built-in battery widget simply never shows one. The only tool that
 knows the level is [`jabridge`](https://github.com/Watchdog0x/jabridge) — and it runs on
 the command line, not in your panel.
 
-This plasmoid bridges that gap: it polls `jabridge battery` every 60 seconds and renders
+These widgets bridge that gap: they poll `jabridge battery` every 60 seconds and render
 the level like a first-class battery widget.
 
 ## Features
 
 - 🎧 **Panel (compact):** headset icon + live percentage, tooltip with model and status
-- 🖥 **Desktop (full):** model name, big percentage, jabridge status line, update time, Refresh button *(see [Known issues](#known-issues))*
+- 🖥 **Desktop (full):** model name, big percentage, jabridge status line, update time, Refresh button *(see [Known issues](#known-issues))* — Plasma only
 - 🔋 **Color-coded:** orange below 40%, red below 20%
 - 📴 **Graceful:** shows an en dash and the jabridge status when the headset is off or away
-- ⚡ **Cheap:** one CLI poll per minute through Plasma's `plasma5support` executable engine — no daemon of its own
+- ⚡ **Cheap:** one CLI poll per minute — no daemon of its own
 - 🔁 **Model-agnostic:** the headset name is parsed from the jabridge output, not hardcoded
 
-## Requirements
+## Requirements (Plasma widget)
 
 | What | Why |
 |---|---|
@@ -41,7 +41,7 @@ the level like a first-class battery widget.
 | **[jabridge](https://github.com/Watchdog0x/jabridge)** installed and on `PATH` | The only source of the battery level; run `jabridge battery` once and check it prints e.g. `Jabra Evolve2 65: 77%` |
 | **Jabra headset + Link 370/380 dongle** (or however your jabridge reaches the headset) | Tested with an Evolve2 65 over a Link 370 |
 
-## Install
+## Install (Plasma)
 
 ```bash
 git clone https://github.com/ciberjohn/jabra-battery-plasmoid.git
@@ -61,7 +61,7 @@ kpackagetool6 --type Plasma/Applet --install /path/to/jabra-battery-plasmoid
 kbuildsycoca6
 ```
 
-## How it works
+## How it works (Plasma)
 
 The plasmoid connects Plasma's `plasma5support` *executable* data engine to the source
 string `jabridge battery`, parses `Model: NN%` from its stdout, and re-renders. When the
@@ -69,7 +69,7 @@ output does not match (e.g. `No headset connected`), it shows the status text in
 a number. That's the whole thing — no background service of its own, nothing running as
 root.
 
-## Customization
+## Customization (Plasma)
 
 Both knobs are at the top of [`contents/ui/main.qml`](contents/ui/main.qml):
 
@@ -77,6 +77,35 @@ Both knobs are at the top of [`contents/ui/main.qml`](contents/ui/main.qml):
 - **Color thresholds** — in `batteryColor()`: `< 20` red, `< 40` orange
 
 After editing, re-run `./install.sh`.
+
+## Linux Mint (Cinnamon) applet
+
+The same widget for Linux Mint's default desktop lives in [`cinnamon/`](cinnamon/):
+a Cinnamon panel applet (`jabra-battery@ciberjohn`) with the same behavior — it polls
+`jabridge battery` every 60 seconds, parses `Model: NN%`, and shows a headset icon +
+live percentage in the panel (orange below 40%, red below 20%). Left-click opens a menu
+with the model name, percentage, jabridge status line, update time and a Refresh item.
+
+Requires **Linux Mint 21+** (Cinnamon 5.4+) and
+[jabridge](https://github.com/Watchdog0x/jabridge) on `PATH`.
+
+```bash
+git clone https://github.com/ciberjohn/jabra-battery-plasmoid.git
+cd jabra-battery-plasmoid/cinnamon
+./install.sh
+```
+
+Then restart Cinnamon (**Ctrl+Alt+Esc** restarts it in place) and add the applet once:
+**System Settings → Applets → Manage → Jabra Headset Battery** (or right-click the
+panel → *Applets*).
+
+Manual alternative: copy `cinnamon/jabra-battery@ciberjohn/` to
+`~/.local/share/cinnamon/applets/` and restart Cinnamon.
+
+Both knobs are at the top of [`cinnamon/jabra-battery@ciberjohn/applet.js`](cinnamon/jabra-battery@ciberjohn/applet.js):
+
+- **Poll interval** — `POLL_INTERVAL_SECONDS`
+- **Icon** — `ICON_NAME` (`audio-headphones`; Mint-Y, Mint's default icon theme, has no `audio-headset`)
 
 ## Troubleshooting
 
@@ -96,6 +125,13 @@ systemctl --user restart plasma-plasmashell.service
 **Panel shows an icon but no number** — your distribution's Plasma build may size panel
 applets differently; make sure you are on Plasma 6.x and that the widget is the latest
 version.
+
+**The applet is not in Cinnamon's Applets list after installing** — Cinnamon scans the
+applet directory at startup. Restart it with **Ctrl+Alt+Esc**, then check again.
+
+**The applet's panel icon is blank or broken** — your icon theme does not provide
+`audio-headphones` (Mint-Y does). Switch icon theme or change `ICON_NAME` at the top of
+the applet's `applet.js`.
 
 ## Known issues
 

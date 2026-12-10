@@ -1,0 +1,9 @@
+{
+    "uuid": "jabra-battery@ciberjohn",
+    "name": "Jabra Headset Battery",
+    "description": "Battery level of a Jabra headset (via jabridge), for headsets behind a Link 370/380 USB dongle that expose no battery to upower or bluez - Linux Mint (Cinnamon) port of the Plasma 6 plasmoid in the same repository",
+    "version": "1.2.0",
+    "author": "ciberjohn",
+    "website": "https://github.com/ciberjohn/jabra-battery-plasmoid",
+    "cinnamon-version": ["5.4", "5.6", "5.8", "6.0", "6.2", "6.4"]
+}
